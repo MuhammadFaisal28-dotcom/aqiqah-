@@ -1,0 +1,1185 @@
+:root {
+  --purple-deep: #4a0242;
+  --purple-royal: #7a036a;
+  --purple-magenta: #9c068e;
+  --purple-glow: #ba14ab;
+  --pink-glow: #e86ee5;
+  --pink-soft: #f9d2fa;
+  --gold-bright: #ffe066;
+  --gold-warm: #f5c342;
+  --gold-rich: #d89e2b;
+  --gold-deep: #8c5a08;
+  --wood-dark: #2c1814;
+  --text-light: #ffffff;
+  --text-soft: #fce8fd;
+  --font-script: "Great Vibes", "Cormorant Garamond", cursive, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-arabic: "Amiri", "Traditional Arabic", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--text-light);
+  background-color: var(--purple-deep);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(232, 110, 229, 0.24), transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(255, 198, 112, 0.14), transparent 36%),
+    radial-gradient(circle at 50% 60%, rgba(156, 6, 142, 0.42), transparent 65%),
+    linear-gradient(180deg, #8b047c 0%, #68025d 45%, #4d0245 100%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.cover-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Lapisan motif damask ungu-magenta klasik seperti undangan asli */
+.damask-layer {
+  position: relative;
+  isolation: isolate;
+}
+
+.damask-layer::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/images/damask-pattern.svg");
+  background-size: 210px 210px;
+  background-repeat: repeat;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Cahaya lembut bokeh keemasan & magenta di sudut seperti undangan asli */
+.damask-layer::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 5% 8%, rgba(255, 179, 86, 0.22), transparent 28%),
+    radial-gradient(circle at 95% 10%, rgba(255, 170, 72, 0.24), transparent 26%),
+    radial-gradient(circle at 50% 45%, rgba(232, 110, 229, 0.12), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(35, 10, 32, 0.55), transparent 40%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   HALAMAN PEMBUKA (COVER)
+   ========================================================================== */
+.cover-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 5.5rem;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background-color: var(--purple-royal);
+  background-image:
+    url("/images/damask-pattern.svg"),
+    radial-gradient(circle at 8% 8%, rgba(255, 179, 86, 0.26), transparent 28%),
+    radial-gradient(circle at 94% 10%, rgba(255, 170, 72, 0.26), transparent 26%),
+    radial-gradient(circle at 50% 40%, rgba(186, 20, 171, 0.55), transparent 65%),
+    linear-gradient(180deg, #980589 0%, #750368 52%, #520249 100%);
+  background-size: 205px 205px, auto, auto, auto, auto;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.7s ease,
+    visibility 0.7s ease;
+}
+
+.cover-overlay.is-opened {
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cover-inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  animation: gentleFadeInUp 0.9s ease both;
+}
+
+/* ==========================================================================
+   TIPOGRAFI KALIGRAFI & PIL NAMA ANAK
+   ========================================================================== */
+.calligraphy-heading {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow:
+    0 2px 14px rgba(48, 2, 44, 0.72),
+    0 0 24px rgba(249, 176, 248, 0.38);
+  user-select: none;
+}
+
+.calligraphy-line {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.calligraphy-line--sub {
+  margin-top: -0.35rem;
+  padding-left: 3.4rem;
+}
+
+.calligraphy-initial {
+  font-family: var(--font-script);
+  font-size: clamp(2.8rem, 7vw, 3.85rem);
+  font-weight: 400;
+  line-height: 0.82;
+  margin-right: 0.04em;
+  color: #ffffff;
+  filter: drop-shadow(0 0 10px rgba(255, 224, 102, 0.28));
+}
+
+.calligraphy-rest {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.4vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: #ffffff;
+}
+
+.name-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.42rem 1.75rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(249, 200, 252, 0.3) 0%,
+    rgba(222, 128, 232, 0.22) 100%
+  );
+  border: 1.5px solid rgba(255, 228, 254, 0.72);
+  box-shadow:
+    0 6px 24px rgba(56, 2, 50, 0.48),
+    inset 0 1px 6px rgba(255, 255, 255, 0.35),
+    0 0 18px rgba(232, 110, 229, 0.34);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.name-pill-text {
+  font-family: var(--font-script);
+  font-size: clamp(1.7rem, 4.5vw, 2.25rem);
+  line-height: 1.25;
+  color: #ffffff;
+  text-shadow:
+    0 2px 10px rgba(68, 3, 62, 0.75),
+    0 0 16px rgba(255, 208, 255, 0.45);
+}
+
+/* ==========================================================================
+   BINGKAI FOTO BAYI EMAS KLASIK
+   ========================================================================== */
+.gold-frame-wrapper {
+  position: relative;
+  width: min(74vw, 276px);
+  aspect-ratio: 346 / 367;
+  margin: 0.2rem auto;
+  filter: drop-shadow(0 16px 32px rgba(28, 1, 25, 0.65));
+}
+
+.gold-frame-wrapper--hero {
+  width: min(78vw, 312px);
+}
+
+.gold-frame-aura {
+  position: absolute;
+  inset: -10px;
+  border-radius: 16px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 224, 102, 0.34) 0%,
+    rgba(232, 110, 229, 0.16) 55%,
+    transparent 74%
+  );
+  z-index: 0;
+  animation: goldPulseGlow 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.gold-frame-photo-slot {
+  position: absolute;
+  left: 12.6%;
+  top: 11.9%;
+  width: 75.5%;
+  height: 76.4%;
+  overflow: hidden;
+  z-index: 1;
+  background: #2f042a;
+}
+
+.gold-frame-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.gold-frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Kilau bintang lembut di sudut kanan bawah bingkai */
+.gold-frame-sparkle {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 44px;
+  height: 44px;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 228, 165, 0.65) 24%,
+    rgba(249, 176, 248, 0.25) 52%,
+    transparent 72%
+  );
+  animation: starTwinkle 3.4s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   KARTU TAMU & TOMBOL EMAS
+   ========================================================================== */
+.guest-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 0.85rem 1.25rem;
+  border-radius: 16px;
+  background: rgba(58, 3, 52, 0.62);
+  border: 1px solid rgba(255, 224, 102, 0.42);
+  box-shadow: 0 10px 26px rgba(28, 1, 24, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.guest-label {
+  margin: 0;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink-soft);
+}
+
+.guest-name {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 4vw, 1.55rem);
+  font-weight: 700;
+  color: var(--gold-bright);
+  word-break: break-word;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.78rem 1.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 243, 196, 0.8);
+  background: linear-gradient(135deg, #ffe37a 0%, #f1b736 48%, #c98614 100%);
+  color: #36042f;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px rgba(32, 2, 28, 0.48),
+    inset 0 1px 2px rgba(255, 255, 255, 0.75);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 30px rgba(32, 2, 28, 0.58),
+    0 0 18px rgba(255, 224, 102, 0.42);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+.btn-gold:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-outline-pink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 46px;
+  padding: 0.75rem 1.4rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(249, 200, 252, 0.65);
+  background: rgba(88, 6, 78, 0.65);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.22s ease,
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.btn-outline-pink:hover {
+  transform: translateY(-2px);
+  background: rgba(134, 12, 120, 0.8);
+  border-color: var(--gold-bright);
+  box-shadow: 0 8px 22px rgba(28, 1, 24, 0.45);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.78rem 1.55rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 224, 102, 0.72);
+  background: linear-gradient(135deg, #b812a4 0%, #830675 55%, #5b0251 100%);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 10px 24px rgba(32, 2, 28, 0.48),
+    inset 0 1px 4px rgba(255, 210, 255, 0.35);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow:
+    0 14px 28px rgba(32, 2, 28, 0.58),
+    0 0 18px rgba(232, 110, 229, 0.4);
+}
+
+/* ==========================================================================
+   KONTEN UTAMA & KARTU KACA MEWAH
+   ========================================================================== */
+.main-wrapper {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 6.5rem;
+  transition: opacity 0.8s ease;
+}
+
+.main-wrapper--hidden {
+  opacity: 0;
+  pointer-events: none;
+  height: 0;
+  overflow: hidden;
+  padding: 0;
+}
+
+.section-shell {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2.25rem 1.1rem;
+}
+
+.glass-card {
+  position: relative;
+  border-radius: 26px;
+  padding: 2rem 1.35rem;
+  background: linear-gradient(
+    165deg,
+    rgba(96, 6, 86, 0.72) 0%,
+    rgba(62, 3, 56, 0.8) 100%
+  );
+  border: 1.5px solid rgba(255, 224, 102, 0.34);
+  box-shadow:
+    0 20px 50px rgba(28, 2, 24, 0.52),
+    inset 0 1px 1px rgba(255, 225, 254, 0.22);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.section-eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4.8vw, 2.55rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 2px 12px rgba(34, 1, 30, 0.6);
+}
+
+.arabic-bismillah {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 5.4vw, 2.6rem);
+  line-height: 1.65;
+  color: #ffffff;
+  text-align: center;
+  margin: 0.25rem 0 0.75rem;
+  text-shadow: 0 2px 14px rgba(48, 2, 44, 0.7);
+}
+
+/* ==========================================================================
+   HERO ISI UTAMA (MIRIP KOMPOSISI UNDANGAN ASLI)
+   ========================================================================== */
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero-photo-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-info-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+}
+
+.invitation-body-text {
+  margin: 0;
+  font-size: clamp(0.98rem, 2.5vw, 1.08rem);
+  line-height: 1.72;
+  color: var(--text-soft);
+  max-width: 52ch;
+}
+
+.parents-info {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2.8vw, 1.22rem);
+  font-weight: 600;
+  color: var(--gold-bright);
+}
+
+/* Blok tanggal emas + waktu/tempat dengan garis pemisah vertikal */
+.schedule-banner {
+  width: 100%;
+  margin: 0.45rem 0;
+  padding: 1.25rem 1.15rem;
+  border-radius: 20px;
+  background: rgba(45, 2, 40, 0.56);
+  border: 1px solid rgba(255, 224, 102, 0.35);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.schedule-date-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--gold-bright);
+  text-shadow: 0 2px 10px rgba(34, 1, 30, 0.65);
+}
+
+.schedule-day {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.schedule-num {
+  font-family: var(--font-serif);
+  font-size: 2.85rem;
+  font-weight: 700;
+  line-height: 1;
+  margin: 0.1rem 0;
+}
+
+.schedule-month {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.schedule-divider {
+  width: 72%;
+  height: 1.5px;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 224, 102, 0.85) 50%,
+    transparent 100%
+  );
+}
+
+.schedule-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: center;
+}
+
+.schedule-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.schedule-detail-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-bright);
+  font-weight: 700;
+}
+
+.schedule-detail-value {
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   COUNTDOWN ACARA
+   ========================================================================== */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 1.5rem auto 0.75rem;
+  max-width: 620px;
+}
+
+.countdown-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.95rem 0.4rem;
+  border-radius: 18px;
+  background: linear-gradient(
+    180deg,
+    rgba(128, 10, 114, 0.75) 0%,
+    rgba(56, 3, 50, 0.88) 100%
+  );
+  border: 1.5px solid rgba(255, 224, 102, 0.45);
+  box-shadow:
+    0 10px 24px rgba(24, 1, 22, 0.45),
+    inset 0 1px 4px rgba(255, 232, 255, 0.2);
+}
+
+.countdown-number {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 6vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+  animation: tickPop 0.35s ease;
+}
+
+.countdown-unit {
+  margin-top: 0.35rem;
+  font-size: clamp(0.72rem, 2.2vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--pink-soft);
+}
+
+.countdown-status-banner {
+  margin: 1.25rem auto 0;
+  max-width: 560px;
+  padding: 1.25rem 1.35rem;
+  border-radius: 18px;
+  background: rgba(255, 224, 102, 0.14);
+  border: 1px solid rgba(255, 224, 102, 0.6);
+  text-align: center;
+  color: var(--gold-bright);
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   LOKASI ACARA & GOOGLE MAPS
+   ========================================================================== */
+.location-map-frame {
+  width: 100%;
+  height: 300px;
+  border: 0;
+  border-radius: 18px;
+  display: block;
+}
+
+.location-notice-box {
+  margin: 1.25rem auto;
+  padding: 1.5rem 1.25rem;
+  border-radius: 18px;
+  background: rgba(46, 2, 41, 0.62);
+  border: 1px dashed rgba(255, 224, 102, 0.55);
+  text-align: center;
+  color: var(--text-soft);
+  line-height: 1.65;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+/* ==========================================================================
+   BUKU UCAPAN & DOA
+   ========================================================================== */
+.wishes-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.35rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.field-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--pink-soft);
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(249, 200, 252, 0.38);
+  background: rgba(38, 2, 34, 0.68);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  line-height: 1.5;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: rgba(252, 232, 253, 0.52);
+}
+
+.field-input:focus,
+.field-textarea:focus {
+  outline: none;
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 3px rgba(255, 224, 102, 0.18);
+}
+
+.field-textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.wishes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 1.6rem;
+  max-height: 460px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.wish-card {
+  display: flex;
+  gap: 0.85rem;
+  padding: 1rem 1.05rem;
+  border-radius: 16px;
+  background: rgba(45, 2, 41, 0.62);
+  border: 1px solid rgba(249, 200, 252, 0.25);
+  box-shadow: 0 6px 18px rgba(22, 1, 20, 0.35);
+}
+
+.wish-avatar {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #3a0334;
+  background: linear-gradient(135deg, #ffe27a 0%, #f5b93d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.wish-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.wish-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+}
+
+.wish-author {
+  margin: 0;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--gold-bright);
+  word-break: break-word;
+}
+
+.wish-time {
+  font-size: 0.75rem;
+  color: rgba(252, 232, 253, 0.68);
+}
+
+.wish-message {
+  margin: 0.45rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: #ffffff;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   AWAN PUTIH & PINK LEMBUT + ORNAMEN PANEL KLASIK DI BAGIAN BAWAH
+   ========================================================================== */
+.cloud-bank {
+  position: relative;
+  width: 100%;
+  height: 135px;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cloud-bank--cover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: 130px;
+}
+
+.cloud-wood-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44px;
+  background: linear-gradient(180deg, #3b201b 0%, #24120f 100%);
+  border-top: 2px solid rgba(139, 98, 67, 0.38);
+  opacity: 0.85;
+}
+
+.cloud-svg {
+  position: absolute;
+  bottom: -4px;
+  left: -8%;
+  width: 116%;
+  height: 100%;
+}
+
+.cloud-drift-slow {
+  animation: cloudDriftLeft 18s ease-in-out infinite alternate;
+}
+
+.cloud-drift-alt {
+  animation: cloudDriftRight 22s ease-in-out infinite alternate;
+}
+
+/* ==========================================================================
+   KONTROL MUSIK & NAVIGASI MENGAMBANG
+   ========================================================================== */
+.music-fab-wrap {
+  position: fixed;
+  right: 1rem;
+  bottom: 5.1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.music-track-pill {
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(46, 2, 41, 0.85);
+  border: 1px solid rgba(255, 224, 102, 0.45);
+  color: var(--text-soft);
+  font-size: 0.74rem;
+  line-height: 1.25;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(20, 1, 18, 0.48);
+  max-width: 195px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 224, 102, 0.85);
+  background: linear-gradient(145deg, #9c068e 0%, #58034f 100%);
+  color: var(--gold-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(22, 1, 20, 0.55);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.music-fab:hover {
+  transform: scale(1.06);
+}
+
+.music-fab.is-playing {
+  animation: musicRingPulse 2.4s ease-out infinite;
+}
+
+.floating-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 0.85rem;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.38rem 0.55rem;
+  border-radius: 9999px;
+  background: rgba(45, 2, 41, 0.86);
+  border: 1px solid rgba(255, 224, 102, 0.42);
+  box-shadow: 0 12px 30px rgba(18, 1, 16, 0.62);
+  backdrop-filter: blur(12px);
+  max-width: calc(100vw - 1.5rem);
+  overflow-x: auto;
+}
+
+.floating-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 38px;
+  padding: 0.38rem 0.72rem;
+  border-radius: 9999px;
+  color: var(--pink-soft);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.floating-nav-link:hover,
+.floating-nav-link.is-active {
+  background: rgba(255, 224, 102, 0.2);
+  color: var(--gold-bright);
+}
+
+/* ==========================================================================
+   TOAST NOTIFIKASI & ANIMASI SCROLL
+   ========================================================================== */
+.toast-banner {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  width: min(92vw, 440px);
+  padding: 0.85rem 1.15rem;
+  border-radius: 14px;
+  background: rgba(45, 2, 41, 0.94);
+  border: 1px solid var(--gold-bright);
+  color: #ffffff;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(15, 0, 14, 0.65);
+  backdrop-filter: blur(10px);
+  animation: gentleFadeInUp 0.28s ease;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   KEYFRAMES & RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@keyframes gentleFadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes goldPulseGlow {
+  0%,
+  100% {
+    opacity: 0.68;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes starTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes cloudDriftLeft {
+  0% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(18px);
+  }
+}
+
+@keyframes cloudDriftRight {
+  0% {
+    transform: translateX(16px);
+  }
+  100% {
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes musicRingPulse {
+  0% {
+    box-shadow:
+      0 8px 24px rgba(22, 1, 20, 0.55),
+      0 0 0 0 rgba(255, 224, 102, 0.55);
+  }
+  70% {
+    box-shadow:
+      0 8px 24px rgba(22, 1, 20, 0.55),
+      0 0 0 12px rgba(255, 224, 102, 0);
+  }
+  100% {
+    box-shadow:
+      0 8px 24px rgba(22, 1, 20, 0.55),
+      0 0 0 0 rgba(255, 224, 102, 0);
+  }
+}
+
+@keyframes tickPop {
+  from {
+    transform: translateY(-2px);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-shell {
+    padding: 3rem 1.75rem;
+  }
+
+  .glass-card {
+    padding: 2.75rem 2.5rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 2.5rem;
+  }
+
+  .hero-info-col {
+    text-align: center;
+  }
+
+  .schedule-banner {
+    grid-template-columns: 0.85fr 2px 1.15fr;
+    padding: 1.35rem 1.5rem;
+    gap: 1.25rem;
+  }
+
+  .schedule-divider {
+    width: 2px;
+    height: 82%;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(255, 224, 102, 0.85) 50%,
+      transparent 100%
+    );
+  }
+
+  .schedule-detail-col {
+    text-align: left;
+  }
+
+  .music-fab-wrap {
+    right: 1.5rem;
+    bottom: 1.5rem;
+  }
+
+  .location-map-frame {
+    height: 360px;
+  }
+}
+
+@media (max-width: 390px) {
+  .countdown-grid {
+    gap: 0.42rem;
+  }
+
+  .countdown-box {
+    padding: 0.75rem 0.25rem;
+    border-radius: 14px;
+  }
+
+  .floating-nav-label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .gold-frame-aura,
+  .gold-frame-sparkle,
+  .cloud-drift-slow,
+  .cloud-drift-alt,
+  .music-fab.is-playing,
+  .cover-inner {
+    animation: none !important;
+  }
+
+  .reveal-section,
+  .cover-overlay {
+    transition: none !important;
+  }
+}
