@@ -16,8 +16,8 @@ export const invitationConfig = {
 
   // Identitas orang tua (isi kapan saja; jika masih kosong akan menampilkan label keluarga)
   parents: {
-    fatherName: "", // Contoh: "Bapak Muhammad Fauzan"
-    motherName: "", // Contoh: "Ibu Siti Rahmah"
+    fatherName: "Hermanto", // Contoh: "Bapak Muhammad Fauzan"
+    motherName: "Jumriani", // Contoh: "Ibu Siti Rahmah"
     fallbackFamilyLabel: "Keluarga Besar Asyifa Nur Qanita",
     showParentsPlaceholderNote: false,
   },
